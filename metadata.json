@@ -1,0 +1,6 @@
+{
+  "name": "Smart Practice & AI Reel Knowledge",
+  "description": "Smart Practice & AI Reel Knowledge - A gamified AI study platform with bite-sized reel feeds, verified Google sources, formula tester, 1-by-1 quiz, social screen time sync, neon dark/light themes, and local leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

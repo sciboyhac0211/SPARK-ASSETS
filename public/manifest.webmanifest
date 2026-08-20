@@ -1,0 +1,23 @@
+{
+  "short_name": "SPARK",
+  "name": "SPARK - Smart AI Study & Reels",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3426/3426653.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3426/3426653.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#020617",
+  "theme_color": "#d946ef",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "/",
+  "description": "Smart high school board exam prep app with AI reels, 1-by-1 rapid quizzes, and formula mastery."
+}
