@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Code2, Server, Key, Webhook, CheckCircle, AlertCircle, Terminal, Copy, Lock, Users } from "lucide-react";
+import { Code2, CheckCircle, AlertCircle, Terminal, Copy, Lock, Users } from "lucide-react";
 
 interface DevPortalModalProps {
   isOpen: boolean;
@@ -203,18 +203,37 @@ const data = await response.json();`;
             {/* Status Grid */}
             <div className="grid grid-cols-2 gap-3 text-xs font-mono">
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                <span className="text-slate-400 block mb-1">Server Status</span>
+                <span className="text-slate-400 block mb-1">Deployment</span>
                 <span className="text-emerald-400 font-bold flex items-center gap-1">
-                  <CheckCircle className="w-3.5 h-3.5" /> ACTIVE (Port 3000)
+                  <CheckCircle className="w-3.5 h-3.5" /> LIVE (Vercel Serverless)
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
                 <span className="text-slate-400 block mb-1">Gemini AI Key</span>
-                <span className="text-cyan-400 font-bold flex items-center gap-1">
-                  <Key className="w-3.5 h-3.5" /> INJECTED (Runtime)
-                </span>
+                {config?.hasGeminiKey ? (
+                  <span className="text-emerald-400 font-bold flex items-center gap-1">
+                    <CheckCircle className="w-3.5 h-3.5" /> CONNECTED
+                  </span>
+                ) : (
+                  <span className="text-rose-400 font-bold flex items-center gap-1">
+                    <AlertCircle className="w-3.5 h-3.5" /> NOT DETECTED
+                  </span>
+                )}
               </div>
             </div>
+
+            {!config?.hasGeminiKey && (
+              <div className="p-4 rounded-2xl bg-rose-950/40 border border-rose-500/40 text-xs leading-relaxed text-rose-200">
+                <p className="font-bold mb-1 flex items-center gap-1.5">
+                  <AlertCircle className="w-4 h-4 text-rose-400" /> No API key found on the server
+                </p>
+                <p>
+                  This app never takes an API key typed into it — it only reads GEMINI_API_KEY from
+                  your hosting provider's environment variables. Add it in Vercel: Project Settings →
+                  Environment Variables → GEMINI_API_KEY, then redeploy for it to take effect.
+                </p>
+              </div>
+            )}
 
             {/* Developer Notice */}
             <div className="p-4 rounded-2xl bg-purple-950/40 border border-purple-500/40 text-xs leading-relaxed text-purple-200">

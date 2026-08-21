@@ -1,5 +1,17 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { getGenAI, GEMINI_MODEL, cleanAndParseJSON } from "../_lib/banks";
+import { getGenAI, GEMINI_MODEL, Type } from "../_lib/banks";
+
+const PLAN_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    headline: { type: Type.STRING },
+    focusAreas: { type: Type.ARRAY, items: { type: Type.STRING } },
+    weeklyGoalMins: { type: Type.INTEGER },
+    targetExams: { type: Type.ARRAY, items: { type: Type.STRING } },
+    aiTip: { type: Type.STRING },
+  },
+  required: ["headline", "focusAreas", "weeklyGoalMins", "targetExams", "aiTip"],
+};
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") return res.status(405).json({ success: false });
@@ -10,28 +22,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     if (ai) {
       const prompt = `Generate a customized high school study plan for student ${username} studying '${board}' ${grade} in subjects: ${subjects.join(", ")}.
-Return JSON object:
-{
-  "headline": string,
-  "focusAreas": array of 3 string items,
-  "weeklyGoalMins": number,
-  "targetExams": array of 2 string items,
-  "aiTip": string
-}`;
+Include a headline, exactly 3 focusAreas, a realistic weeklyGoalMins, 2 targetExams, and a practical aiTip.`;
 
       try {
         const response = await ai.models.generateContent({
           model: GEMINI_MODEL,
           contents: prompt,
-          config: { responseMimeType: "application/json", temperature: 0.7 },
+          config: { responseMimeType: "application/json", responseSchema: PLAN_SCHEMA, temperature: 0.7 },
         });
 
-        if (response.text) {
-          const parsed = cleanAndParseJSON(response.text);
+        const parsed = response.text ? JSON.parse(response.text) : null;
+        if (parsed && parsed.headline) {
           return res.json({ success: true, plan: parsed });
         }
       } catch (e) {
-        console.log("Study plan AI fallback using curated defaults.", e);
+        console.log("Study plan AI generation failed — using curated defaults.", e);
       }
     }
 

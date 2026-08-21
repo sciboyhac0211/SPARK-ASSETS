@@ -2,7 +2,7 @@
 // Vercel deploys each file in /api as its own isolated function, so this
 // module is imported (not copy-pasted) by every route — one source of truth.
 
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, Type } from "@google/genai";
 
 // Reusable Gemini client. Vercel functions are stateless per-invocation,
 // so we just construct a fresh client each call — it's cheap.
@@ -27,6 +27,19 @@ export function normalizeSubject(s: string): string {
   if (lower.includes("econ")) return "Economics";
   return "Physics";
 }
+
+// Re-exported so route files don't need a second import from @google/genai.
+export { Type };
+
+// Gemini occasionally generates quiz/formula options that are duplicates of
+// each other (e.g. two "0.25 M" choices) — treat that as a bad AI response
+// and fall back to the curated bank rather than showing a broken question.
+export function hasDuplicateOptions(options: unknown): boolean {
+  if (!Array.isArray(options)) return true;
+  const normalized = options.map((o) => String(o).trim().toLowerCase());
+  return new Set(normalized).size !== normalized.length;
+}
+
 
 export function cleanAndParseJSON(rawText: string) {
   let cleaned = rawText.trim();
