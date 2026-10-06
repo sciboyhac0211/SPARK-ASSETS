@@ -13,7 +13,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   try {
     const { sessionId } = req.body || {};
-    if (!sessionId || typeof sessionId !== "string") {
+    if (!sessionId || typeof sessionId !== "string" || sessionId.length > 64) {
       return res.status(400).json({ success: false, error: "sessionId required" });
     }
     await recordHeartbeat(redis, sessionId);

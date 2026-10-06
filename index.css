@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* Utilities used by the components that Tailwind doesn't ship by default */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility animate-fadeIn {
+  animation: spark-fade-in 0.25s ease-out both;
+}
+
+@keyframes spark-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html,
+body {
+  background-color: #020617; /* slate-950 - no white flash / white overscroll on phones */
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background-color: #e2e8f0; /* slate-200 */
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Body uses select-none for an app-like feel, but text fields must stay
+   selectable/typeable (iOS Safari can block typing otherwise). */
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Answers and explanations should be copyable */
+.select-text,
+.select-text * {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* iPhones zoom into any input with text smaller than 16px - prevent that. */
+@media (max-width: 640px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+button {
+  touch-action: manipulation; /* removes the 300ms tap delay */
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
